@@ -2,17 +2,14 @@
 
 #![deny(unsafe_code)]
 
-mod app;
-mod engine;
-
 use std::ffi::OsString;
 use std::io;
 use std::process::ExitCode;
 
-use crate::engine::Reader;
+use ringlog::engine::Reader;
 
-use app::cli::{self, Cli, Mode};
-use app::{follow, info, report, writer};
+use ringlog::app::cli::{self, Cli, Mode};
+use ringlog::app::{follow, info, report, writer};
 
 fn main() -> ExitCode {
     let args: Vec<OsString> = std::env::args_os().skip(1).collect();
@@ -31,7 +28,7 @@ fn main() -> ExitCode {
         Err(e) if e.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
         Err(e) => {
             report::warn(format_args!("{e}"));
-            if crate::engine::is_user_error(e.kind()) {
+            if ringlog::engine::is_user_error(e.kind()) {
                 ExitCode::from(2)
             } else {
                 ExitCode::from(1)

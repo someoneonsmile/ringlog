@@ -19,8 +19,8 @@ mod input;
 mod ring;
 mod seek;
 
-pub(crate) use error::is_user_error;
-pub(crate) use format::MIN_TOTAL_SIZE;
-pub(crate) use input::LineSplitter;
-pub(crate) use ring::{Reader, Ring};
-pub(crate) use seek::{StartPos, locate_start, scan_to_next_line};
+pub use error::is_user_error;
+pub use format::{Header, MIN_TOTAL_SIZE};
+pub use input::LineSplitter;
+pub use ring::{Reader, Ring};
+pub use seek::{Located, StartPos, locate_start, scan_to_next_line};
