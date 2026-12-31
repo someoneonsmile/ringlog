@@ -13,6 +13,12 @@ use clap_complete::{Shell, generate_to};
 use clap_mangen::Man;
 
 fn main() -> Result<(), Box<dyn Error>> {
+    // 只由主包生成：依赖也会继承 SHELL_HELP_DIR，不能往依赖的源码/缓存目录写文件。
+    // CARGO_PRIMARY_PACKAGE 只在编译期可见，构建脚本运行时读不到，所以用 option_env!。
+    if option_env!("CARGO_PRIMARY_PACKAGE").is_none() {
+        return Ok(());
+    }
+
     // 补全内容由 clap 定义决定；这两个文件变了才需要重新生成。
     println!("cargo:rerun-if-changed=src/app/cli_types.rs");
     println!("cargo:rerun-if-changed=build.rs");
